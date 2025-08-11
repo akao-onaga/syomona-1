@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>褒めボタン</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    button {
+      font-size: 24px;
+      padding: 20px 40px;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 32px;
+      color: #e91e63;
+    }
+  </style>
+</head>
+<body>
+  <h1>押すたびに褒めてくれるボタン</h1>
+  <button onclick="praise()">褒めて！</button>
+  <div id="message"></div>
+
+  <script>
+    const messages = [
+      "えらい！", "すごい！", "天才か？", "がんばったね！", "最高！", "その調子！", "いいぞ〜", "いいセンスだ！", "やるじゃん！", "よくできました！"
+    ];
+    
+    function praise() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      document.getElementById("message").innerText = messages[randomIndex];
+    }
+  </script>
+</body>
+</html>
